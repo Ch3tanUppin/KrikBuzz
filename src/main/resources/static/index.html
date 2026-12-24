@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>Krikbuzz Live · Match centre</title><link rel="stylesheet" href="/style.css">
+<header><nav><strong><i>k</i> krikbuzz<span> live</span></strong><button id="account">Sign in</button></nav></header>
+<main>
+<div class="heading"><h1>Match centre</h1><small id="status" role="status">Connecting…</small></div>
+<section id="hero">
+<svg viewBox="0 0 600 275" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#33216c"/><stop offset=".69" stop-color="#9050ed"/><stop offset="1" stop-color="#fb9c96"/></linearGradient>
+<pattern id="bulbs" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#fff"/></pattern>
+<pattern id="fans" width="19" height="11" patternUnits="userSpaceOnUse"><path stroke="#c59ffa" stroke-width="2" d="M2 2h3m6 5h4"/></pattern>
+<g id="tower"><path stroke="#24164f" stroke-width="9" d="M0 0v190"/><rect x="-45" y="-18" width="90" height="36" fill="url(#bulbs)" style="filter:drop-shadow(0 0 8px white)"/></g></defs>
+<path fill="url(#sky)" d="M0 0h600v275H0z"/>
+<circle cx="390" cy="130" r="54" fill="#ffc8ad"/>
+<path fill="#e9aff9" opacity=".5" d="M95 83l280 18-186 3M350 143l250-25v13M413 68l115-14-13 7"/>
+<use href="#tower" transform="translate(523 60) rotate(17)"/><use href="#tower" transform="translate(218 110) rotate(-14) scale(.7)"/>
+<path fill="#271451" d="M0 110Q310 245 600 125V275H0"/><path fill="url(#fans)" d="M0 118Q310 253 600 133V275H0"/>
+<path fill="none" stroke="#ac83fe" stroke-width="5" d="M0 141Q310 276 600 156M0 170Q310 305 600 185"/>
+<ellipse cx="290" cy="299" rx="385" ry="62" fill="#87cc9e" stroke="#fefae8" stroke-width="4"/>
+<path fill="#dfce95" d="M245 253h55l32 22H210"/>
+</svg>
+<div class="score"><label>DEMO SERIES &nbsp; / &nbsp; T5</label>
+<h2 id="teams">Mumbai vs Chennai</h2>
+<div><b id="total">–/–</b> <span id="overs"></span></div>
+<p id="detail" aria-live="polite">Loading scorecard…</p>
+<div id="recent"></div><small>Illustrative 3D replay · Drag to rotate</small></div>
+</section>
+<div class="grid"><div>
+<section><div class="row"><h2>Ball by ball</h2><button class="quiet" id="alerts">♧ Wicket alerts</button></div>
+<div id="feed">Waiting for the first ball…</div></section>
+</div><aside>
+<section id="predict"><label>✦ &nbsp; PREDICT & WIN</label><h2 id="question">Next over runs</h2><div id="choices"></div><small id="points">10 pts for exact · 3 pts for adjacent</small></section>
+<section><div id="tabs"><button>Fan chat</button><button>Ask the match</button><button>Leaders</button></div>
+<div id="stream" role="log"></div><form id="send"><input aria-label="Message" required maxlength="300"><button type="button" hidden id="voice" aria-label="Speak question">Mic</button><button aria-label="Send">➤</button></form></section>
+<div id="analysis"></div></aside></div>
+</main>
+<dialog><form id="auth"><button type="button" id="close" aria-label="Close">×</button><h2>Sign in</h2>
+<input name="name" placeholder="Display name" aria-label="Display name" maxlength="40" hidden>
+<input name="email" placeholder="Email" aria-label="Email" type="email" required>
+<input name="password" placeholder="Password · 8+ characters" aria-label="Password" type="password" required minlength="8">
+<button>Continue</button><button type="button" class="quiet" id="switch">Create account</button><p role="alert"></p></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script defer src="/stadium.js"></script><script defer src="/app.js"></script></html>

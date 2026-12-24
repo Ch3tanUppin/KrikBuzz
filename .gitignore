@@ -1,0 +1,12 @@
+target/
+node_modules/
+.env
+.env.*
+!.env.example
+.github/modernize/
+src/main/resources/static/stadium.js
+__pycache__/
+*.pem
+*.key
+.idea/
+*.log

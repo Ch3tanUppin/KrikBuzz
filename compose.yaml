@@ -1,0 +1,45 @@
+x-server: &server
+  build: .
+  restart: unless-stopped
+  environment: &env
+    MONGO_URI: mongodb://mongo:27017
+    REDIS_URL: redis://redis:6379
+    LLM_KEY: ${LLM_KEY:-}
+    LLM_URL: ${LLM_URL:-https://api.groq.com/openai/v1/chat/completions}
+    LLM_MODEL: ${LLM_MODEL:-openai/gpt-oss-20b}
+    SERVER_FORWARD_HEADERS_STRATEGY: framework
+  healthcheck:
+    test: ["CMD","curl","-fsS","http://localhost:8080/api/health"]
+    interval: 5s
+    retries: 20
+services:
+  mongo:
+    image: mongo:7
+    volumes: ["match-data:/data/db"]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  writer:
+    <<: *server
+    depends_on: [mongo, redis]
+    environment:
+      <<: *env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@krikbuzz.local}
+  reader:
+    <<: *server
+    depends_on:
+      writer: {condition: service_healthy}
+    environment:
+      <<: *env
+      REPLICA: "true"
+  edge:
+    image: nginx:alpine
+    volumes: ["./edge.conf:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["127.0.0.1:8098:80"]
+    depends_on:
+      reader: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  match-data:
