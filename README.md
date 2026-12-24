@@ -1,5 +1,7 @@
 # Krikbuzz Live
 
+**[Open the live frontend demo](https://krikbuzz-delta.vercel.app/)** · Try a sample innings, rotate the 3D stadium and replay individual deliveries. The preview runs in your browser while the hosted API is pending. Shared live scores, accounts, chat, predictions and AI require the backend.
+
 Krikbuzz Live is a mobile-friendly cricket match centre with a live scoreboard, interactive Three.js replays, over predictions, a leaderboard, fan chat and scorecard-based Q&A. Mumbai and Chennai play repeating five-over matches under the ID `demo`. The simulator produces a delivery every 2.5 seconds.
 
 **Start here** · [Run the cluster](#two-server-deployment) · [API reference](#api-reference) · [AI setup](#ai-configuration) · [Tests](#verification-and-scale) · [Troubleshooting](#troubleshooting)
