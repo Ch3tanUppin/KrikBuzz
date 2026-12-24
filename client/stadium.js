@@ -113,7 +113,8 @@ createApp({
       window.addEventListener('recap',e=>summary(e.detail))
       if(localStorage.scorecard) live.value=JSON.parse(localStorage.scorecard).at(-1)
       show(null)
-      fetch((document.documentElement.dataset.backend || '')+'/api/matches/demo/summary').then(r=>r.json()).then(summary).catch(()=>{})
+      if (!document.documentElement.dataset.preview)
+        fetch((document.documentElement.dataset.backend || '')+'/api/matches/demo/summary').then(r=>r.json()).then(summary).catch(()=>{})
     })
     return {current,selected,recap,angle,available,cycle,show}
   },

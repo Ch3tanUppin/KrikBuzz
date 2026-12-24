@@ -66,7 +66,7 @@ For a temporary HTTPS demo, run `docker run -d --name krikbuzz-public --network 
 
 ## Vercel frontend and hosted backend
 
-The Vercel project serves the browser files. Run the Java simulator on a separate persistent host with HTTPS, WebSocket upgrades and MongoDB. The frontend cannot use a laptop address when that machine is off.
+The Vercel project serves the browser files. Leave `BACKEND_ORIGIN` unset for a standalone sample innings with interactive replays and a batting scorecard. For live mode, run the Java simulator on a separate persistent host with HTTPS, WebSocket upgrades and MongoDB.
 
 1. Import this repository into Vercel from the root. Use the Other framework preset. The checked-in `vercel.json` builds the client and publishes only `dist/`.
 2. On the backend host, build with `docker build -f Dockerfile.cloud -t krikbuzz .`. This image builds from source. Configure `MONGO_URI`, `FRONTEND_ORIGIN` (the exact production Vercel origin with no trailing slash) and optional `LLM_KEY` as server settings. A single instance needs no Redis. For two servers, follow the Compose setup above and pass the same frontend origin to both.

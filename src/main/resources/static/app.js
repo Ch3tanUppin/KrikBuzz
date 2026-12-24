@@ -83,6 +83,7 @@ function render() {
     row.append(replay)
     return row
   }))
+  if (document.documentElement.dataset.preview) return
   const next = b.ended || b.over===5
   const innings = b.innings+Number(next), over = next?1:b.over+1
   const key = session?.user.id+'-'+innings+'-'+over
@@ -204,5 +205,37 @@ function retry(){
   $('status').textContent=balls.length?'Offline · Saved score':'Reconnecting…'
   setTimeout(connect,1800)
 }
-panel()
-connect()
+function preview() {
+  $('account').hidden = true
+  $('tabs').parentElement.hidden = true
+  $('alerts').hidden = true
+  $('status').textContent = 'Sample innings'
+  $('predict').replaceChildren(element('h2','Explore the match'),
+    element('p','Select a delivery to replay it, change the camera angle, or expand the scorecard.'),
+    element('small','This preview plays in your browser. Sign-in, chat, predictions and AI will be available when the server connects.'))
+  const sequence = [1,0,4,2,1,6,0,1,2,4,1,0,6,2,1,0,4,0,1,1,2,4,0,6,0,2,4,1,6,1]
+  let striker = 0, total = 0
+  const scores = {Rao:0,Gill:0}
+  const sample = sequence.map((runs,i)=>{
+    const name = Object.keys(scores)[striker]
+    total += runs
+    scores[name] += runs
+    const seq = i+1
+    if (runs%2) striker ^= 1
+    if (seq%6===0) striker ^= 1
+    return {seq,innings:1,team:'Mumbai',target:0,total,wickets:0,runs,legal:true,
+      over:Math.floor(i/6)+1,ball:i%6+1,overs:Math.floor(seq/6)+'.'+seq%6,
+      ended:seq===30,runRate:total*6/seq,result:String(runs),scores:{...scores},
+      commentary:runs ? name+' scores '+runs+(runs===1?' run.':' runs.') : 'Dot ball to '+name+'.'}
+  })
+  let count=12
+  function advance(){
+    balls=sample.slice(0,count)
+    render()
+    count=count===sample.length?1:count+1
+  }
+  advance()
+  setInterval(advance,2500)
+}
+if (document.documentElement.dataset.preview) preview()
+else { panel(); connect() }

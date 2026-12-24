@@ -1,0 +1,13 @@
+.env
+.env.*
+*.log
+target/
+dist/
+node_modules/
+.github/
+src/main/java/
+src/test/
+tests/
+src/main/resources/static/stadium.js
+*.pem
+*.key
