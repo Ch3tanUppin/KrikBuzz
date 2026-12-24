@@ -4,6 +4,7 @@ x-server: &server
   environment: &env
     MONGO_URI: mongodb://mongo:27017
     REDIS_URL: redis://redis:6379
+    FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-}
     LLM_KEY: ${LLM_KEY:-}
     LLM_URL: ${LLM_URL:-https://api.groq.com/openai/v1/chat/completions}
     LLM_MODEL: ${LLM_MODEL:-openai/gpt-oss-20b}

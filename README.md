@@ -64,6 +64,15 @@ Select a delivery to replay it, drag to rotate, or cycle cameras. Flight paths i
 
 For a temporary HTTPS demo, run `docker run -d --name krikbuzz-public --network krikbuzz_default cloudflare/cloudflared:latest tunnel --no-autoupdate --protocol http2 --url http://edge:80` and read the URL with `docker logs krikbuzz-public`. Stop sharing with `docker stop krikbuzz-public`. The URL expires when the tunnel stops. Run `docker compose down` to stop the cluster while retaining its volume.
 
+## Vercel frontend and hosted backend
+
+The Vercel project serves the browser files. Run the Java simulator on a separate persistent host with HTTPS, WebSocket upgrades and MongoDB. The frontend cannot use a laptop address when that machine is off.
+
+1. Import this repository into Vercel from the root. Use the Other framework preset. The checked-in `vercel.json` builds the client and publishes only `dist/`.
+2. On the backend host, build with `docker build -f Dockerfile.cloud -t krikbuzz .`. This image builds from source. Configure `MONGO_URI`, `FRONTEND_ORIGIN` (the exact production Vercel origin with no trailing slash) and optional `LLM_KEY` as server settings. A single instance needs no Redis. For two servers, follow the Compose setup above and pass the same frontend origin to both.
+3. Set Vercel's `BACKEND_ORIGIN` to the public HTTPS origin of the API without a path. This value is visible to browsers. Keep all credentials on the backend. Redeploy after changing it.
+4. Check the backend's `/api/health` endpoint, then open the production frontend and confirm the score changes. Preview URLs will need their own allowed origin. The same-origin browser console example below is for the local cluster.
+
 ## Single-server development
 
 Use Java 17+, Maven 3.9 and Docker. Start MongoDB once, then use `docker start krikbuzz-mongo` on subsequent runs.

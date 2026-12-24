@@ -25,6 +25,16 @@ import java.nio.charset.StandardCharsets;
 @RestController
 @RequestMapping("/api")
 public class Game {
+    @org.springframework.context.annotation.Bean
+    org.springframework.web.servlet.config.annotation.WebMvcConfigurer frontendCors(){
+        return new org.springframework.web.servlet.config.annotation.WebMvcConfigurer(){
+            @Override public void addCorsMappings(org.springframework.web.servlet.config.annotation.CorsRegistry registry){
+                String origin=env("FRONTEND_ORIGIN","");
+                if(!origin.isBlank()) registry.addMapping("/api/**").allowedOrigins(origin)
+                    .allowedMethods("GET","POST").allowedHeaders("Authorization","Content-Type");
+            }
+        };
+    }
     final boolean replica=Boolean.parseBoolean(env("REPLICA","false"));
     final MongoCollection<Document> summaries() {return db.getCollection("summaries");}
     public static void main(String[] args){ SpringApplication.run(Game.class,args); }

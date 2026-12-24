@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id)
 const path = '/api/matches/demo/'
+const backend = document.documentElement.dataset.backend || location.origin
 let session = JSON.parse(localStorage.session || 'null')
 let balls = [], chats = [], questions = [], leaders = [], tab = 0, timer, alerts = false
 const dialog = document.querySelector('dialog')
@@ -13,7 +14,7 @@ function toast(message) {
   timer = setTimeout(() => $('toast').hidden = true, 3500)
 }
 async function api(url, data) {
-  const response = await fetch(url.startsWith('/') ? url : path + url, {
+  const response = await fetch(backend + (url.startsWith('/') ? url : path + url), {
     method: data ? 'POST' : 'GET',
     headers: {'Content-Type':'application/json', Authorization:session ? 'Bearer '+session.token : ''},
     body: JSON.stringify(data)
@@ -172,7 +173,7 @@ async function connect(){
       if(!match.ai) $('tabs').children[1].title='Local scorecard answers'
       render()
     }
-    const socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?matchId=demo&since='+balls.at(-1).seq)
+    const socket=new WebSocket(backend.replace(/^http/,'ws')+'/ws?matchId=demo&since='+balls.at(-1).seq)
     socket.onopen=()=>{$('status').textContent='● Live · Demo';refresh()}
     socket.onclose=retry
     socket.onmessage=e=>{

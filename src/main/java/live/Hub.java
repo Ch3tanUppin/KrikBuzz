@@ -64,7 +64,9 @@ class Hub extends TextWebSocketHandler implements WebSocketConfigurer {
         }
     }
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(this,"/ws");
+        var endpoint=registry.addHandler(this,"/ws");
+        String origin=Game.env("FRONTEND_ORIGIN","");
+        if(!origin.isBlank()) endpoint.setAllowedOrigins(origin);
     }
     class Peer {
         final WebSocketSession socket;

@@ -1,0 +1,9 @@
+**
+!package.json
+!package-lock.json
+!pom.xml
+!client/
+!client/stadium.js
+!src/
+!src/**
+src/main/resources/static/stadium.js
